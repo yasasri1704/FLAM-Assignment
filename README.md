@@ -1,28 +1,21 @@
 # FLAM-Assignment
-Python implementation for estimating θ, M, and X of a parametric curve from given xy data using nonlinear optimization.
-#We were given a parametric curve:
+Python implementation for estimating θ, M, and X of a parametric curve from given xy data
 ```
 x(t) = t*cos(θ) - e^(M|t|) * sin(0.3t) * sin(θ) + X
 y(t) = 42 + t*sin(θ) + e^(M|t|) * sin(0.3t) * cos(θ)
 ```
-Here, θ is a rotation angle (between 0° and 50°), M controls how fast a wiggle grows or shrinks (between -0.05 and 0.05), and X is a horizontal shift (between 0 and 100). The parameter t sweeps from 6 to 60 and draws the curve, but we were not told which t value belongs to which data point. We were only given `xy_data.csv`, a file of 1500 (x, y) points, in no particular order. The task was to figure out θ, M, and X purely from these points.
-
-## Final Answer
-
-We found:
-
+Here, θ is a rotation angle (between 0° and 50°), M controls how fast a it grows or shrinks, and X is a horizontal shift then it means it will be in (between 0 and 100). The parameter t is going to be from 6 to 60 and will draws the curve, butnobody knows about the t value
+## Final Answer i got:
 ```
 θ = 30°   (which is π/6 radians)
 M = 0.03
 X = 55
 ```
-
-When we plug these back into the original formula and compare against the 1500 given points, the average error is about 0.0000035, which is essentially zero. This tells us the answer is exact, not just a good approximation.
-
-The final equation, ready to paste into Desmos, is:
+the average error is about 0.0000035, which is essentially zero.
 
 ```
 (t*cos(30π/180) - e^(0.03|t|)*sin(0.3t)*sin(30π/180) + 55, 42 + t*sin(30π/180) + e^(0.03|t|)*sin(0.3t)*cos(30π/180))
+with domain 6 ≤ t ≤ 60.
 ```
 
 with domain 6 ≤ t ≤ 60.
@@ -110,3 +103,4 @@ What is not our invention, and is clearly cited above, is the underlying math an
 pip install numpy pandas scipy matplotlib
 python3 solve_curve.py
 ```
+](https://www.desmos.com/calculator/v2fgkuccfc)
